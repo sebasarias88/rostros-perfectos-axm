@@ -1,12 +1,18 @@
-import { Link, Outlet, createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
+import { Link, Outlet, createFileRoute, redirect, useLocation, useNavigate } from '@tanstack/react-router'
+import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import {
+  BarChart3,
   Bell,
   CalendarDays,
+  GraduationCap,
   Home,
   LogOut,
+  Menu,
   Package,
   Settings,
   Sparkles,
+  UserRound,
   Users,
   Wallet,
 } from 'lucide-react'
@@ -15,9 +21,12 @@ import { authClient } from '#/lib/auth-client'
 import { getPanelUser } from '#/server/session'
 
 export const Route = createFileRoute('/panel/_app')({
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     const user = await getPanelUser()
     if (!user) throw redirect({ to: '/panel/login' })
+    // Sections a role can't use send her back to the start (the server also refuses the data).
+    const section = nav.find((n) => n.to !== '/panel' && location.pathname.startsWith(n.to))
+    if (section && !(section.roles as readonly string[]).includes(user.role)) throw redirect({ to: '/panel' })
     return { user }
   },
   head: () => ({ meta: [{ name: 'robots', content: 'noindex' }] }),
@@ -32,6 +41,9 @@ const nav = [
   { to: '/panel/caja', label: 'Caja', icon: Wallet, roles: ['owner'] },
   { to: '/panel/servicios', label: 'Servicios', icon: Sparkles, roles: ['owner'] },
   { to: '/panel/inventario', label: 'Inventario', icon: Package, roles: ['owner', 'reception'] },
+  { to: '/panel/academia', label: 'Academia', icon: GraduationCap, roles: ['owner', 'reception'] },
+  { to: '/panel/equipo', label: 'Equipo', icon: UserRound, roles: ['owner'] },
+  { to: '/panel/estadisticas', label: 'Estadísticas', icon: BarChart3, roles: ['owner'] },
   { to: '/panel/ajustes', label: 'Ajustes', icon: Settings, roles: ['owner'] },
 ] as const
 
@@ -39,7 +51,19 @@ function PanelLayout() {
   const { user } = Route.useRouteContext()
   const navigate = useNavigate()
   const items = nav.filter((n) => (n.roles as readonly string[]).includes(user.role))
-  const mobile = items.slice(0, 5)
+  // Bottom bar: 5 slots. With more sections, the 5th becomes "Más" and opens a sheet.
+  const hasMore = items.length > 5
+  const mobile = hasMore ? items.slice(0, 4) : items
+  const extra = hasMore ? items.slice(4) : []
+  const [moreOpen, setMoreOpen] = useState(false)
+  const pathname = useLocation({ select: (l) => l.pathname })
+  const extraActive = extra.some((n) => pathname.startsWith(n.to))
+  useEffect(() => {
+    if (!moreOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMoreOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [moreOpen])
 
   async function logout() {
     await authClient.signOut()
@@ -82,16 +106,11 @@ function PanelLayout() {
             <LipMark />
             <span className="font-display text-lg">Panel</span>
           </Link>
-          <div className="flex items-center gap-1">
-            {items.slice(5).map(({ to, label, icon: Icon }) => (
-              <Link key={to} to={to} aria-label={label} className="inline-flex size-11 items-center justify-center rounded-full text-wine-soft" activeProps={{ className: '!text-cherry' }}>
-                <Icon size={20} />
-              </Link>
-            ))}
+          {!hasMore && (
             <button type="button" onClick={logout} aria-label="Cerrar sesión" className="inline-flex size-11 items-center justify-center rounded-full text-wine-soft">
               <LogOut size={19} />
             </button>
-          </div>
+          )}
         </header>
         <main id="contenido" className="mx-auto max-w-6xl px-5 py-8 md:px-10 md:py-10">
           <Outlet />
@@ -111,7 +130,62 @@ function PanelLayout() {
             {label}
           </Link>
         ))}
+        {hasMore && (
+          <button
+            type="button"
+            aria-expanded={moreOpen}
+            aria-controls="panel-more"
+            onClick={() => setMoreOpen((o) => !o)}
+            className={`flex flex-col items-center gap-1 py-2.5 text-[11px] ${moreOpen || extraActive ? 'font-semibold text-cherry' : 'text-muted'}`}
+          >
+            <Menu size={21} />
+            Más
+          </button>
+        )}
       </nav>
+
+      <AnimatePresence>
+        {moreOpen && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Cerrar menú"
+              className="fixed inset-0 z-30 bg-wine/20 lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMoreOpen(false)}
+            />
+            <motion.div
+              id="panel-more"
+              role="menu"
+              aria-label="Más secciones"
+              className="fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom))] z-40 rounded-[24px] border border-line bg-white p-2 shadow-[0_24px_60px_-20px_rgba(58,10,22,0.35)] lg:hidden"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {extra.map(({ to, label, icon: Icon }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  role="menuitem"
+                  onClick={() => setMoreOpen(false)}
+                  className="flex items-center gap-3 rounded-2xl px-4 py-3.5 text-[15px] text-wine-soft"
+                  activeProps={{ className: '!bg-cherry-soft !text-cherry font-semibold' }}
+                >
+                  <Icon size={19} />
+                  {label}
+                </Link>
+              ))}
+              <button type="button" role="menuitem" onClick={logout} className="flex w-full items-center gap-3 rounded-2xl border-t border-line px-4 py-3.5 text-[15px] text-wine-soft">
+                <LogOut size={18} /> Cerrar sesión
+              </button>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
