@@ -1,4 +1,4 @@
-import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Link, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { MotionConfig } from 'motion/react'
 import { SiteFooter } from '#/components/SiteFooter'
@@ -34,6 +34,8 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+  // The owner panel has its own chrome: no public header/footer there.
+  const inPanel = useRouterState({ select: (s) => s.location.pathname.startsWith('/panel') })
   return (
     <html lang="es-CO">
       <head>
@@ -47,9 +49,15 @@ function RootDocument({ children }: { children: ReactNode }) {
           Saltar al contenido
         </a>
         <MotionConfig reducedMotion="user">
-          <SiteHeader />
-          <main id="contenido">{children}</main>
-          <SiteFooter />
+          {inPanel ? (
+            children
+          ) : (
+            <>
+              <SiteHeader />
+              <main id="contenido">{children}</main>
+              <SiteFooter />
+            </>
+          )}
         </MotionConfig>
         <Scripts />
       </body>

@@ -18,10 +18,18 @@ Web pública + reserva en línea + panel de gestión para **Rostros Perfectos AX
 
 ```bash
 pnpm install
+cp .dev.vars.example .dev.vars   # y pon un secreto largo en BETTER_AUTH_SECRET
 pnpm db:migrate:local   # crea las tablas en la base local
 pnpm db:seed:local      # carga los datos predeterminados
 pnpm dev                # http://localhost:3000
 ```
+
+## Panel de Natalia
+
+- Entra a `/panel`. La primera vez te lleva a `/panel/configurar` para crear la cuenta de la dueña; esa pantalla se bloquea sola cuando ya existe una cuenta.
+- El registro público está apagado: nadie puede crear cuentas desde fuera.
+- Roles (tabla `staff`): `owner` ve todo, incluida la plata; `reception` agenda, cobra y verifica abonos; `professional` solo ve su agenda.
+- Módulos: inicio, agenda (cobro, abonos, notas, nueva cita con servicios internos), clientas, recordatorios por WhatsApp, caja, servicios, inventario y ajustes.
 
 ## Base de datos
 
@@ -34,7 +42,8 @@ pnpm dev                # http://localhost:3000
 1. `pnpm wrangler login`
 2. `pnpm wrangler d1 create rostros-perfectos-axm` y copiar el `database_id` en `wrangler.jsonc`.
 3. `pnpm wrangler r2 bucket create rostros-perfectos-axm-media`
-4. `pnpm db:migrate && pnpm db:seed`
-5. `pnpm deploy`
+4. `pnpm wrangler secret put BETTER_AUTH_SECRET` (un texto largo y aleatorio)
+5. `pnpm db:migrate && pnpm db:seed`
+6. `pnpm deploy` y entrar a `/panel/configurar` para crear la cuenta de Natalia.
 
 `SITE_URL` en `wrangler.jsonc` es provisional hasta comprar el dominio.

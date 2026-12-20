@@ -53,7 +53,7 @@ export async function findSlots(
   db: Db,
   serviceId: string,
   date: string,
-  opts: { ignoreAppointmentId?: string; now?: number; includePrivate?: boolean } = {},
+  opts: { ignoreAppointmentId?: string; now?: number; includePrivate?: boolean; staffBooking?: boolean } = {},
 ): Promise<Slot[]> {
   const now = opts.now ?? Date.now()
   const rules = await getBookingRules(db)
@@ -62,8 +62,11 @@ export async function findSlots(
   if (!service || !service.isActive || (!service.isPublic && !opts.includePrivate)) return []
 
   const dayStart = bogotaToUtc(date)
-  if (dayStart + DAY_MS < now) return []
-  if (dayStart > bogotaToUtc(todayBogota(now)) + rules.maxDaysAhead * DAY_MS) return []
+  // The panel can book any future time; the public site respects notice and window rules.
+  if (!opts.staffBooking) {
+    if (dayStart + DAY_MS < now) return []
+    if (dayStart > bogotaToUtc(todayBogota(now)) + rules.maxDaysAhead * DAY_MS) return []
+  }
 
   const [hours] = await db
     .select()
@@ -124,7 +127,7 @@ export async function findSlots(
   const resBusy = resourceRows.map((r) => ({ id: r.id, ranges: busyFor('resourceId', r.id) }))
 
   const length = (service.durationMin + service.bufferMin) * 60_000
-  const earliest = now + rules.minNoticeHours * 3_600_000
+  const earliest = opts.staffBooking ? now : now + rules.minNoticeHours * 3_600_000
   const slots: Slot[] = []
 
   for (let m = hours.opensAt; m + service.durationMin <= hours.closesAt; m += rules.slotStepMin) {

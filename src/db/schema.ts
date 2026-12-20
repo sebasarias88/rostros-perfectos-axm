@@ -590,3 +590,4 @@ export const pageViews = sqliteTable(
   },
   (t) => [index('page_views_created_idx').on(t.createdAt)],
 )
+export * from './auth-schema'
