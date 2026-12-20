@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+@import '@fontsource/yeseva-one/400.css';
+@import '@fontsource-variable/albert-sans/index.css';
+
+/* Rostros Perfectos AXM — design tokens.
+   White canvas, lip-red as the only strong accent, wine for text. */
+@theme {
+  --font-display: 'Yeseva One', Georgia, serif;
+  --font-sans: 'Albert Sans Variable', system-ui, sans-serif;
+
+  --color-cherry: #d91f3a;
+  --color-cherry-dark: #b3132c;
+  --color-cherry-soft: #fff6f7;
+  --color-wine: #3a0a16;
+  --color-wine-soft: #6b3f48;
+  --color-muted: #8a5a64;
+  --color-line: #f3e6e8;
+  --color-line-strong: #eadadd;
+  --color-photo: #f8e9ec;
+  --color-blush: #ffdce3;
+
+  --radius-card: 1.25rem;
+  --radius-photo: 1.75rem;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    color: var(--color-wine);
+    background: #fff;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-wine);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cherry);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 82.5rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2.5rem;
+    }
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.32em;
+    font-weight: 600;
+    color: var(--color-cherry);
+    text-transform: uppercase;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes gloss-shine {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
