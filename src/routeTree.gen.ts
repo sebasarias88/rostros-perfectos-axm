@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ReservarRouteImport } from './routes/reservar'
+import { Route as ApiDepositProofRouteImport } from './routes/api/deposit-proof'
+import { Route as CitaTokenRouteImport } from './routes/cita/$token'
 import { Route as MediaSplatRouteImport } from './routes/media.$'
 import { Route as ServiciosIndexRouteImport } from './routes/servicios/index'
 import { Route as ServiciosSlugRouteImport } from './routes/servicios/$slug'
@@ -23,6 +25,16 @@ const IndexRoute = IndexRouteImport.update({
 const ReservarRoute = ReservarRouteImport.update({
   id: '/reservar',
   path: '/reservar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDepositProofRoute = ApiDepositProofRouteImport.update({
+  id: '/api/deposit-proof',
+  path: '/api/deposit-proof',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CitaTokenRoute = CitaTokenRouteImport.update({
+  id: '/cita/$token',
+  path: '/cita/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MediaSplatRoute = MediaSplatRouteImport.update({
@@ -44,6 +56,8 @@ const ServiciosSlugRoute = ServiciosSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/reservar': typeof ReservarRoute
+  '/api/deposit-proof': typeof ApiDepositProofRoute
+  '/cita/$token': typeof CitaTokenRoute
   '/media/$': typeof MediaSplatRoute
   '/servicios/$slug': typeof ServiciosSlugRoute
   '/servicios/': typeof ServiciosIndexRoute
@@ -51,6 +65,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/reservar': typeof ReservarRoute
+  '/api/deposit-proof': typeof ApiDepositProofRoute
+  '/cita/$token': typeof CitaTokenRoute
   '/media/$': typeof MediaSplatRoute
   '/servicios/$slug': typeof ServiciosSlugRoute
   '/servicios': typeof ServiciosIndexRoute
@@ -59,19 +75,37 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/reservar': typeof ReservarRoute
+  '/api/deposit-proof': typeof ApiDepositProofRoute
+  '/cita/$token': typeof CitaTokenRoute
   '/media/$': typeof MediaSplatRoute
   '/servicios/$slug': typeof ServiciosSlugRoute
   '/servicios/': typeof ServiciosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/reservar' | '/media/$' | '/servicios/$slug' | '/servicios/'
+  fullPaths:
+    | '/'
+    | '/reservar'
+    | '/api/deposit-proof'
+    | '/cita/$token'
+    | '/media/$'
+    | '/servicios/$slug'
+    | '/servicios/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/reservar' | '/media/$' | '/servicios/$slug' | '/servicios'
+  to:
+    | '/'
+    | '/reservar'
+    | '/api/deposit-proof'
+    | '/cita/$token'
+    | '/media/$'
+    | '/servicios/$slug'
+    | '/servicios'
   id:
     | '__root__'
     | '/'
     | '/reservar'
+    | '/api/deposit-proof'
+    | '/cita/$token'
     | '/media/$'
     | '/servicios/$slug'
     | '/servicios/'
@@ -80,6 +114,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ReservarRoute: typeof ReservarRoute
+  ApiDepositProofRoute: typeof ApiDepositProofRoute
+  CitaTokenRoute: typeof CitaTokenRoute
   MediaSplatRoute: typeof MediaSplatRoute
   ServiciosSlugRoute: typeof ServiciosSlugRoute
   ServiciosIndexRoute: typeof ServiciosIndexRoute
@@ -99,6 +135,20 @@ declare module '@tanstack/react-router' {
       path: '/reservar'
       fullPath: '/reservar'
       preLoaderRoute: typeof ReservarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/deposit-proof': {
+      id: '/api/deposit-proof'
+      path: '/api/deposit-proof'
+      fullPath: '/api/deposit-proof'
+      preLoaderRoute: typeof ApiDepositProofRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cita/$token': {
+      id: '/cita/$token'
+      path: '/cita/$token'
+      fullPath: '/cita/$token'
+      preLoaderRoute: typeof CitaTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/media/$': {
@@ -128,6 +178,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ReservarRoute: ReservarRoute,
+  ApiDepositProofRoute: ApiDepositProofRoute,
+  CitaTokenRoute: CitaTokenRoute,
   MediaSplatRoute: MediaSplatRoute,
   ServiciosSlugRoute: ServiciosSlugRoute,
   ServiciosIndexRoute: ServiciosIndexRoute,
