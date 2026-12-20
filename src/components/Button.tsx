@@ -38,7 +38,7 @@ export function Button({
         disabled && !loading ? 'opacity-50' : ''
       }`}
     >
-      <span className={loading ? 'invisible' : undefined}>{children}</span>
+      <span className={`inline-flex items-center gap-2 ${loading ? 'invisible' : ''}`}>{children}</span>
       {loading && (
         <span className="absolute inset-0 flex items-center justify-center" role="status">
           <span className="size-5 animate-spin rounded-full border-2 border-current border-r-transparent" />
