@@ -21,9 +21,12 @@ import { Route as ServiciosIndexRouteImport } from './routes/servicios/index'
 import { Route as ServiciosSlugRouteImport } from './routes/servicios/$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as PanelAppIndexRouteImport } from './routes/panel/_app/index'
+import { Route as PanelAppAcademiaRouteImport } from './routes/panel/_app/academia'
 import { Route as PanelAppAgendaRouteImport } from './routes/panel/_app/agenda'
 import { Route as PanelAppAjustesRouteImport } from './routes/panel/_app/ajustes'
 import { Route as PanelAppCajaRouteImport } from './routes/panel/_app/caja'
+import { Route as PanelAppEquipoRouteImport } from './routes/panel/_app/equipo'
+import { Route as PanelAppEstadisticasRouteImport } from './routes/panel/_app/estadisticas'
 import { Route as PanelAppInventarioRouteImport } from './routes/panel/_app/inventario'
 import { Route as PanelAppRecordatoriosRouteImport } from './routes/panel/_app/recordatorios'
 import { Route as PanelAppServiciosRouteImport } from './routes/panel/_app/servicios'
@@ -91,6 +94,11 @@ const PanelAppIndexRoute = PanelAppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PanelAppRoute,
 } as any)
+const PanelAppAcademiaRoute = PanelAppAcademiaRouteImport.update({
+  id: '/academia',
+  path: '/academia',
+  getParentRoute: () => PanelAppRoute,
+} as any)
 const PanelAppAgendaRoute = PanelAppAgendaRouteImport.update({
   id: '/agenda',
   path: '/agenda',
@@ -104,6 +112,16 @@ const PanelAppAjustesRoute = PanelAppAjustesRouteImport.update({
 const PanelAppCajaRoute = PanelAppCajaRouteImport.update({
   id: '/caja',
   path: '/caja',
+  getParentRoute: () => PanelAppRoute,
+} as any)
+const PanelAppEquipoRoute = PanelAppEquipoRouteImport.update({
+  id: '/equipo',
+  path: '/equipo',
+  getParentRoute: () => PanelAppRoute,
+} as any)
+const PanelAppEstadisticasRoute = PanelAppEstadisticasRouteImport.update({
+  id: '/estadisticas',
+  path: '/estadisticas',
   getParentRoute: () => PanelAppRoute,
 } as any)
 const PanelAppInventarioRoute = PanelAppInventarioRouteImport.update({
@@ -149,9 +167,12 @@ export interface FileRoutesByFullPath {
   '/servicios/$slug': typeof ServiciosSlugRoute
   '/servicios/': typeof ServiciosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/panel/academia': typeof PanelAppAcademiaRoute
   '/panel/agenda': typeof PanelAppAgendaRoute
   '/panel/ajustes': typeof PanelAppAjustesRoute
   '/panel/caja': typeof PanelAppCajaRoute
+  '/panel/equipo': typeof PanelAppEquipoRoute
+  '/panel/estadisticas': typeof PanelAppEstadisticasRoute
   '/panel/inventario': typeof PanelAppInventarioRoute
   '/panel/recordatorios': typeof PanelAppRecordatoriosRoute
   '/panel/servicios': typeof PanelAppServiciosRoute
@@ -171,9 +192,12 @@ export interface FileRoutesByTo {
   '/servicios/$slug': typeof ServiciosSlugRoute
   '/servicios': typeof ServiciosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/panel/academia': typeof PanelAppAcademiaRoute
   '/panel/agenda': typeof PanelAppAgendaRoute
   '/panel/ajustes': typeof PanelAppAjustesRoute
   '/panel/caja': typeof PanelAppCajaRoute
+  '/panel/equipo': typeof PanelAppEquipoRoute
+  '/panel/estadisticas': typeof PanelAppEstadisticasRoute
   '/panel/inventario': typeof PanelAppInventarioRoute
   '/panel/recordatorios': typeof PanelAppRecordatoriosRoute
   '/panel/servicios': typeof PanelAppServiciosRoute
@@ -195,9 +219,12 @@ export interface FileRoutesById {
   '/servicios/$slug': typeof ServiciosSlugRoute
   '/servicios/': typeof ServiciosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/panel/_app/academia': typeof PanelAppAcademiaRoute
   '/panel/_app/agenda': typeof PanelAppAgendaRoute
   '/panel/_app/ajustes': typeof PanelAppAjustesRoute
   '/panel/_app/caja': typeof PanelAppCajaRoute
+  '/panel/_app/equipo': typeof PanelAppEquipoRoute
+  '/panel/_app/estadisticas': typeof PanelAppEstadisticasRoute
   '/panel/_app/inventario': typeof PanelAppInventarioRoute
   '/panel/_app/recordatorios': typeof PanelAppRecordatoriosRoute
   '/panel/_app/servicios': typeof PanelAppServiciosRoute
@@ -220,9 +247,12 @@ export interface FileRouteTypes {
     | '/servicios/$slug'
     | '/servicios/'
     | '/api/auth/$'
+    | '/panel/academia'
     | '/panel/agenda'
     | '/panel/ajustes'
     | '/panel/caja'
+    | '/panel/equipo'
+    | '/panel/estadisticas'
     | '/panel/inventario'
     | '/panel/recordatorios'
     | '/panel/servicios'
@@ -242,9 +272,12 @@ export interface FileRouteTypes {
     | '/servicios/$slug'
     | '/servicios'
     | '/api/auth/$'
+    | '/panel/academia'
     | '/panel/agenda'
     | '/panel/ajustes'
     | '/panel/caja'
+    | '/panel/equipo'
+    | '/panel/estadisticas'
     | '/panel/inventario'
     | '/panel/recordatorios'
     | '/panel/servicios'
@@ -265,9 +298,12 @@ export interface FileRouteTypes {
     | '/servicios/$slug'
     | '/servicios/'
     | '/api/auth/$'
+    | '/panel/_app/academia'
     | '/panel/_app/agenda'
     | '/panel/_app/ajustes'
     | '/panel/_app/caja'
+    | '/panel/_app/equipo'
+    | '/panel/_app/estadisticas'
     | '/panel/_app/inventario'
     | '/panel/_app/recordatorios'
     | '/panel/_app/servicios'
@@ -378,6 +414,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelAppIndexRouteImport
       parentRoute: typeof PanelAppRoute
     }
+    '/panel/_app/academia': {
+      id: '/panel/_app/academia'
+      path: '/academia'
+      fullPath: '/panel/academia'
+      preLoaderRoute: typeof PanelAppAcademiaRouteImport
+      parentRoute: typeof PanelAppRoute
+    }
     '/panel/_app/agenda': {
       id: '/panel/_app/agenda'
       path: '/agenda'
@@ -397,6 +440,20 @@ declare module '@tanstack/react-router' {
       path: '/caja'
       fullPath: '/panel/caja'
       preLoaderRoute: typeof PanelAppCajaRouteImport
+      parentRoute: typeof PanelAppRoute
+    }
+    '/panel/_app/equipo': {
+      id: '/panel/_app/equipo'
+      path: '/equipo'
+      fullPath: '/panel/equipo'
+      preLoaderRoute: typeof PanelAppEquipoRouteImport
+      parentRoute: typeof PanelAppRoute
+    }
+    '/panel/_app/estadisticas': {
+      id: '/panel/_app/estadisticas'
+      path: '/estadisticas'
+      fullPath: '/panel/estadisticas'
+      preLoaderRoute: typeof PanelAppEstadisticasRouteImport
       parentRoute: typeof PanelAppRoute
     }
     '/panel/_app/inventario': {
@@ -445,9 +502,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface PanelAppRouteChildren {
+  PanelAppAcademiaRoute: typeof PanelAppAcademiaRoute
   PanelAppAgendaRoute: typeof PanelAppAgendaRoute
   PanelAppAjustesRoute: typeof PanelAppAjustesRoute
   PanelAppCajaRoute: typeof PanelAppCajaRoute
+  PanelAppEquipoRoute: typeof PanelAppEquipoRoute
+  PanelAppEstadisticasRoute: typeof PanelAppEstadisticasRoute
   PanelAppInventarioRoute: typeof PanelAppInventarioRoute
   PanelAppRecordatoriosRoute: typeof PanelAppRecordatoriosRoute
   PanelAppServiciosRoute: typeof PanelAppServiciosRoute
@@ -457,9 +517,12 @@ interface PanelAppRouteChildren {
 }
 
 const PanelAppRouteChildren: PanelAppRouteChildren = {
+  PanelAppAcademiaRoute: PanelAppAcademiaRoute,
   PanelAppAgendaRoute: PanelAppAgendaRoute,
   PanelAppAjustesRoute: PanelAppAjustesRoute,
   PanelAppCajaRoute: PanelAppCajaRoute,
+  PanelAppEquipoRoute: PanelAppEquipoRoute,
+  PanelAppEstadisticasRoute: PanelAppEstadisticasRoute,
   PanelAppInventarioRoute: PanelAppInventarioRoute,
   PanelAppRecordatoriosRoute: PanelAppRecordatoriosRoute,
   PanelAppServiciosRoute: PanelAppServiciosRoute,

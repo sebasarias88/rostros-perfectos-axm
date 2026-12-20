@@ -24,6 +24,7 @@ export function Select({
   loading = false,
   error,
   className = '',
+  hideLabel = false,
 }: {
   label: string
   value: string | null
@@ -33,6 +34,8 @@ export function Select({
   loading?: boolean
   error?: string
   className?: string
+  /** Keeps the label for screen readers only (compact rows). */
+  hideLabel?: boolean
 }) {
   const id = useId()
   const [open, setOpen] = useState(false)
@@ -136,7 +139,7 @@ export function Select({
 
   return (
     <div ref={rootRef} className={`relative ${className}`} onKeyDown={onKeyDown}>
-      <span id={`${id}-label`} className="mb-2 block text-[14px] font-semibold">
+      <span id={`${id}-label`} className={hideLabel ? 'sr-only' : 'mb-2 block text-[14px] font-semibold'}>
         {label}
       </span>
       <button
