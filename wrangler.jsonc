@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Rostros Perfectos AXM: public site + booking + owner panel, all on Cloudflare.
+  "name": "rostros-perfectos-axm",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  "vars": {
+    "SITE_URL": "https://rostrosperfectosaxm.com"
+  },
+  // D1 (SQLite) database. Replace database_id with the real one after
+  // running `pnpm wrangler d1 create rostros-perfectos-axm` in Natalia's account.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rostros-perfectos-axm",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  // R2 bucket for every image: public site photos under `public/`,
+  // clinical before/after photos and signatures under `private/`
+  // (only served through the authenticated panel).
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "rostros-perfectos-axm-media" }
+  ],
+  // Daily job at 8:00 a. m. Bogotá (13:00 UTC): builds reminders
+  // (day-before, touch-up, birthdays, win-back).
+  "triggers": { "crons": ["0 13 * * *"] }
+}

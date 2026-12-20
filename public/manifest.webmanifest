@@ -1,0 +1,10 @@
+{
+  "name": "Rostros Perfectos AXM",
+  "short_name": "Rostros Perfectos",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "es-CO",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
