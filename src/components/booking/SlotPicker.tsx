@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
 import { LoadingStatus, Skeleton } from '#/components/Skeleton'
 import { addDays, fmt, minutesLabel } from '#/lib/time'
 import { getDaySlots, getOpenDays } from '#/server/booking'
@@ -27,37 +28,22 @@ export function SlotPicker({
   ignoreToken?: string
 }) {
   const [from, setFrom] = useState(today)
-  const [days, setDays] = useState<{ date: string; free: number }[] | null>(null)
-  const [date, setDate] = useState<string | null>(null)
-  const [slots, setSlots] = useState<{ startsAt: number; minutes: number }[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    let alive = true
-    setDays(null)
-    getOpenDays({ data: { serviceId, from, days: WINDOW } })
-      .then((d) => {
-        if (!alive) return
-        setDays(d)
-        setDate((cur) => (cur && d.some((x) => x.date === cur) ? cur : (d.find((x) => x.free > 0)?.date ?? null)))
-      })
-      .catch(() => alive && setError('No pudimos cargar la agenda. Revisa tu conexión.'))
-    return () => {
-      alive = false
-    }
-  }, [serviceId, from])
-
-  useEffect(() => {
-    if (!date) return
-    let alive = true
-    setSlots(null)
-    getDaySlots({ data: { serviceId, date, ignoreToken } })
-      .then((s) => alive && setSlots(s))
-      .catch(() => alive && setError('No pudimos cargar los horarios.'))
-    return () => {
-      alive = false
-    }
-  }, [serviceId, date, ignoreToken])
+  const [picked, setPicked] = useState<string | null>(null)
+  const daysQuery = useQuery({
+    queryKey: ['open-days', serviceId, from, ignoreToken],
+    queryFn: () => getOpenDays({ data: { serviceId, from, days: WINDOW } }),
+  })
+  const days = daysQuery.data ?? null
+  // The chosen day, or the first day with free slots in the visible window.
+  const date =
+    picked && days?.some((d) => d.date === picked) ? picked : (days?.find((d) => d.free > 0)?.date ?? null)
+  const slotsQuery = useQuery({
+    queryKey: ['day-slots', serviceId, date, ignoreToken],
+    queryFn: () => getDaySlots({ data: { serviceId, date: date!, ignoreToken } }),
+    enabled: !!date,
+  })
+  const slots = slotsQuery.data ?? null
+  const error = daysQuery.isError || slotsQuery.isError ? 'No pudimos cargar la agenda. Revisa tu conexión.' : null
 
   const canGoBack = from > today
   const canGoForward = addDays(from, WINDOW) <= addDays(today, maxDaysAhead)
@@ -110,7 +96,7 @@ export function SlotPicker({
                 aria-pressed={active}
                 aria-label={`${fmt.weekdayShort(d.date)} ${fmt.dayNumber(d.date)}${disabled ? ', sin cupos' : ''}`}
                 onClick={() => {
-                  setDate(d.date)
+                  setPicked(d.date)
                   onChange(null)
                 }}
                 className={`flex h-[76px] w-[64px] shrink-0 flex-col items-center justify-center rounded-2xl border transition-colors ${
