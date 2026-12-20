@@ -32,6 +32,9 @@ export function SiteFooter() {
           <Link to="/servicios" className="block hover:text-white">
             Servicios
           </Link>
+          <Link to="/resultados" className="block hover:text-white">
+            Resultados
+          </Link>
           <Link to="/reservar" className="block hover:text-white">
             Reservar cita
           </Link>

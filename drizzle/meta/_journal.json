@@ -15,6 +15,13 @@
       "when": 1797777749789,
       "tag": "0001_auth_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797781400254,
+      "tag": "0002_consent_public_photos",
+      "breakpoints": true
     }
   ]
 }

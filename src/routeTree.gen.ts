@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as ReservarRouteImport } from './routes/reservar'
+import { Route as ResultadosRouteImport } from './routes/resultados'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiDepositProofRouteImport } from './routes/api/deposit-proof'
 import { Route as CitaTokenRouteImport } from './routes/cita/$token'
 import { Route as MediaSplatRouteImport } from './routes/media.$'
@@ -20,6 +23,8 @@ import { Route as PanelLoginRouteImport } from './routes/panel/login'
 import { Route as ServiciosIndexRouteImport } from './routes/servicios/index'
 import { Route as ServiciosSlugRouteImport } from './routes/servicios/$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiGalleryIdRouteImport } from './routes/api/gallery/$id'
+import { Route as ApiPanelPhotosRouteImport } from './routes/api/panel/photos'
 import { Route as PanelAppIndexRouteImport } from './routes/panel/_app/index'
 import { Route as PanelAppAcademiaRouteImport } from './routes/panel/_app/academia'
 import { Route as PanelAppAgendaRouteImport } from './routes/panel/_app/agenda'
@@ -30,7 +35,9 @@ import { Route as PanelAppEstadisticasRouteImport } from './routes/panel/_app/es
 import { Route as PanelAppInventarioRouteImport } from './routes/panel/_app/inventario'
 import { Route as PanelAppRecordatoriosRouteImport } from './routes/panel/_app/recordatorios'
 import { Route as PanelAppServiciosRouteImport } from './routes/panel/_app/servicios'
+import { Route as ApiPanelPhotoIdRouteImport } from './routes/api/panel/photo/$id'
 import { Route as ApiPanelProofIdRouteImport } from './routes/api/panel/proof/$id'
+import { Route as ApiPanelSignatureIdRouteImport } from './routes/api/panel/signature/$id'
 import { Route as PanelAppClientasIndexRouteImport } from './routes/panel/_app/clientas/index'
 import { Route as PanelAppClientasIdRouteImport } from './routes/panel/_app/clientas/$id'
 
@@ -39,9 +46,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OfflineRoute = OfflineRouteImport.update({
+  id: '/offline',
+  path: '/offline',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReservarRoute = ReservarRouteImport.update({
   id: '/reservar',
   path: '/reservar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultadosRoute = ResultadosRouteImport.update({
+  id: '/resultados',
+  path: '/resultados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiDepositProofRoute = ApiDepositProofRouteImport.update({
@@ -87,6 +109,16 @@ const ServiciosSlugRoute = ServiciosSlugRouteImport.update({
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGalleryIdRoute = ApiGalleryIdRouteImport.update({
+  id: '/api/gallery/$id',
+  path: '/api/gallery/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPanelPhotosRoute = ApiPanelPhotosRouteImport.update({
+  id: '/api/panel/photos',
+  path: '/api/panel/photos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PanelAppIndexRoute = PanelAppIndexRouteImport.update({
@@ -139,9 +171,19 @@ const PanelAppServiciosRoute = PanelAppServiciosRouteImport.update({
   path: '/servicios',
   getParentRoute: () => PanelAppRoute,
 } as any)
+const ApiPanelPhotoIdRoute = ApiPanelPhotoIdRouteImport.update({
+  id: '/api/panel/photo/$id',
+  path: '/api/panel/photo/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPanelProofIdRoute = ApiPanelProofIdRouteImport.update({
   id: '/api/panel/proof/$id',
   path: '/api/panel/proof/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPanelSignatureIdRoute = ApiPanelSignatureIdRouteImport.update({
+  id: '/api/panel/signature/$id',
+  path: '/api/panel/signature/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PanelAppClientasIndexRoute = PanelAppClientasIndexRouteImport.update({
@@ -157,7 +199,10 @@ const PanelAppClientasIdRoute = PanelAppClientasIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/offline': typeof OfflineRoute
   '/reservar': typeof ReservarRoute
+  '/resultados': typeof ResultadosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/deposit-proof': typeof ApiDepositProofRoute
   '/cita/$token': typeof CitaTokenRoute
   '/media/$': typeof MediaSplatRoute
@@ -167,6 +212,8 @@ export interface FileRoutesByFullPath {
   '/servicios/$slug': typeof ServiciosSlugRoute
   '/servicios/': typeof ServiciosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/gallery/$id': typeof ApiGalleryIdRoute
+  '/api/panel/photos': typeof ApiPanelPhotosRoute
   '/panel/academia': typeof PanelAppAcademiaRoute
   '/panel/agenda': typeof PanelAppAgendaRoute
   '/panel/ajustes': typeof PanelAppAjustesRoute
@@ -177,13 +224,18 @@ export interface FileRoutesByFullPath {
   '/panel/recordatorios': typeof PanelAppRecordatoriosRoute
   '/panel/servicios': typeof PanelAppServiciosRoute
   '/panel/': typeof PanelAppIndexRoute
+  '/api/panel/photo/$id': typeof ApiPanelPhotoIdRoute
   '/api/panel/proof/$id': typeof ApiPanelProofIdRoute
+  '/api/panel/signature/$id': typeof ApiPanelSignatureIdRoute
   '/panel/clientas/$id': typeof PanelAppClientasIdRoute
   '/panel/clientas/': typeof PanelAppClientasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/offline': typeof OfflineRoute
   '/reservar': typeof ReservarRoute
+  '/resultados': typeof ResultadosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/deposit-proof': typeof ApiDepositProofRoute
   '/cita/$token': typeof CitaTokenRoute
   '/media/$': typeof MediaSplatRoute
@@ -192,6 +244,8 @@ export interface FileRoutesByTo {
   '/servicios/$slug': typeof ServiciosSlugRoute
   '/servicios': typeof ServiciosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/gallery/$id': typeof ApiGalleryIdRoute
+  '/api/panel/photos': typeof ApiPanelPhotosRoute
   '/panel/academia': typeof PanelAppAcademiaRoute
   '/panel/agenda': typeof PanelAppAgendaRoute
   '/panel/ajustes': typeof PanelAppAjustesRoute
@@ -202,14 +256,19 @@ export interface FileRoutesByTo {
   '/panel/recordatorios': typeof PanelAppRecordatoriosRoute
   '/panel/servicios': typeof PanelAppServiciosRoute
   '/panel': typeof PanelAppIndexRoute
+  '/api/panel/photo/$id': typeof ApiPanelPhotoIdRoute
   '/api/panel/proof/$id': typeof ApiPanelProofIdRoute
+  '/api/panel/signature/$id': typeof ApiPanelSignatureIdRoute
   '/panel/clientas/$id': typeof PanelAppClientasIdRoute
   '/panel/clientas': typeof PanelAppClientasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/offline': typeof OfflineRoute
   '/reservar': typeof ReservarRoute
+  '/resultados': typeof ResultadosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/deposit-proof': typeof ApiDepositProofRoute
   '/cita/$token': typeof CitaTokenRoute
   '/media/$': typeof MediaSplatRoute
@@ -219,6 +278,8 @@ export interface FileRoutesById {
   '/servicios/$slug': typeof ServiciosSlugRoute
   '/servicios/': typeof ServiciosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/gallery/$id': typeof ApiGalleryIdRoute
+  '/api/panel/photos': typeof ApiPanelPhotosRoute
   '/panel/_app/academia': typeof PanelAppAcademiaRoute
   '/panel/_app/agenda': typeof PanelAppAgendaRoute
   '/panel/_app/ajustes': typeof PanelAppAjustesRoute
@@ -229,7 +290,9 @@ export interface FileRoutesById {
   '/panel/_app/recordatorios': typeof PanelAppRecordatoriosRoute
   '/panel/_app/servicios': typeof PanelAppServiciosRoute
   '/panel/_app/': typeof PanelAppIndexRoute
+  '/api/panel/photo/$id': typeof ApiPanelPhotoIdRoute
   '/api/panel/proof/$id': typeof ApiPanelProofIdRoute
+  '/api/panel/signature/$id': typeof ApiPanelSignatureIdRoute
   '/panel/_app/clientas/$id': typeof PanelAppClientasIdRoute
   '/panel/_app/clientas/': typeof PanelAppClientasIndexRoute
 }
@@ -237,7 +300,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/offline'
     | '/reservar'
+    | '/resultados'
+    | '/sitemap.xml'
     | '/api/deposit-proof'
     | '/cita/$token'
     | '/media/$'
@@ -247,6 +313,8 @@ export interface FileRouteTypes {
     | '/servicios/$slug'
     | '/servicios/'
     | '/api/auth/$'
+    | '/api/gallery/$id'
+    | '/api/panel/photos'
     | '/panel/academia'
     | '/panel/agenda'
     | '/panel/ajustes'
@@ -257,13 +325,18 @@ export interface FileRouteTypes {
     | '/panel/recordatorios'
     | '/panel/servicios'
     | '/panel/'
+    | '/api/panel/photo/$id'
     | '/api/panel/proof/$id'
+    | '/api/panel/signature/$id'
     | '/panel/clientas/$id'
     | '/panel/clientas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/offline'
     | '/reservar'
+    | '/resultados'
+    | '/sitemap.xml'
     | '/api/deposit-proof'
     | '/cita/$token'
     | '/media/$'
@@ -272,6 +345,8 @@ export interface FileRouteTypes {
     | '/servicios/$slug'
     | '/servicios'
     | '/api/auth/$'
+    | '/api/gallery/$id'
+    | '/api/panel/photos'
     | '/panel/academia'
     | '/panel/agenda'
     | '/panel/ajustes'
@@ -282,13 +357,18 @@ export interface FileRouteTypes {
     | '/panel/recordatorios'
     | '/panel/servicios'
     | '/panel'
+    | '/api/panel/photo/$id'
     | '/api/panel/proof/$id'
+    | '/api/panel/signature/$id'
     | '/panel/clientas/$id'
     | '/panel/clientas'
   id:
     | '__root__'
     | '/'
+    | '/offline'
     | '/reservar'
+    | '/resultados'
+    | '/sitemap.xml'
     | '/api/deposit-proof'
     | '/cita/$token'
     | '/media/$'
@@ -298,6 +378,8 @@ export interface FileRouteTypes {
     | '/servicios/$slug'
     | '/servicios/'
     | '/api/auth/$'
+    | '/api/gallery/$id'
+    | '/api/panel/photos'
     | '/panel/_app/academia'
     | '/panel/_app/agenda'
     | '/panel/_app/ajustes'
@@ -308,14 +390,19 @@ export interface FileRouteTypes {
     | '/panel/_app/recordatorios'
     | '/panel/_app/servicios'
     | '/panel/_app/'
+    | '/api/panel/photo/$id'
     | '/api/panel/proof/$id'
+    | '/api/panel/signature/$id'
     | '/panel/_app/clientas/$id'
     | '/panel/_app/clientas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  OfflineRoute: typeof OfflineRoute
   ReservarRoute: typeof ReservarRoute
+  ResultadosRoute: typeof ResultadosRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiDepositProofRoute: typeof ApiDepositProofRoute
   CitaTokenRoute: typeof CitaTokenRoute
   MediaSplatRoute: typeof MediaSplatRoute
@@ -325,7 +412,11 @@ export interface RootRouteChildren {
   ServiciosSlugRoute: typeof ServiciosSlugRoute
   ServiciosIndexRoute: typeof ServiciosIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiGalleryIdRoute: typeof ApiGalleryIdRoute
+  ApiPanelPhotosRoute: typeof ApiPanelPhotosRoute
+  ApiPanelPhotoIdRoute: typeof ApiPanelPhotoIdRoute
   ApiPanelProofIdRoute: typeof ApiPanelProofIdRoute
+  ApiPanelSignatureIdRoute: typeof ApiPanelSignatureIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -337,11 +428,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/offline': {
+      id: '/offline'
+      path: '/offline'
+      fullPath: '/offline'
+      preLoaderRoute: typeof OfflineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reservar': {
       id: '/reservar'
       path: '/reservar'
       fullPath: '/reservar'
       preLoaderRoute: typeof ReservarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resultados': {
+      id: '/resultados'
+      path: '/resultados'
+      fullPath: '/resultados'
+      preLoaderRoute: typeof ResultadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/deposit-proof': {
@@ -405,6 +517,20 @@ declare module '@tanstack/react-router' {
       path: '/api/auth/$'
       fullPath: '/api/auth/$'
       preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/gallery/$id': {
+      id: '/api/gallery/$id'
+      path: '/api/gallery/$id'
+      fullPath: '/api/gallery/$id'
+      preLoaderRoute: typeof ApiGalleryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/panel/photos': {
+      id: '/api/panel/photos'
+      path: '/api/panel/photos'
+      fullPath: '/api/panel/photos'
+      preLoaderRoute: typeof ApiPanelPhotosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/panel/_app/': {
@@ -477,11 +603,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelAppServiciosRouteImport
       parentRoute: typeof PanelAppRoute
     }
+    '/api/panel/photo/$id': {
+      id: '/api/panel/photo/$id'
+      path: '/api/panel/photo/$id'
+      fullPath: '/api/panel/photo/$id'
+      preLoaderRoute: typeof ApiPanelPhotoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/panel/proof/$id': {
       id: '/api/panel/proof/$id'
       path: '/api/panel/proof/$id'
       fullPath: '/api/panel/proof/$id'
       preLoaderRoute: typeof ApiPanelProofIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/panel/signature/$id': {
+      id: '/api/panel/signature/$id'
+      path: '/api/panel/signature/$id'
+      fullPath: '/api/panel/signature/$id'
+      preLoaderRoute: typeof ApiPanelSignatureIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/panel/_app/clientas/': {
@@ -537,7 +677,10 @@ const PanelAppRouteWithChildren = PanelAppRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  OfflineRoute: OfflineRoute,
   ReservarRoute: ReservarRoute,
+  ResultadosRoute: ResultadosRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiDepositProofRoute: ApiDepositProofRoute,
   CitaTokenRoute: CitaTokenRoute,
   MediaSplatRoute: MediaSplatRoute,
@@ -547,7 +690,11 @@ const rootRouteChildren: RootRouteChildren = {
   ServiciosSlugRoute: ServiciosSlugRoute,
   ServiciosIndexRoute: ServiciosIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiGalleryIdRoute: ApiGalleryIdRoute,
+  ApiPanelPhotosRoute: ApiPanelPhotosRoute,
+  ApiPanelPhotoIdRoute: ApiPanelPhotoIdRoute,
   ApiPanelProofIdRoute: ApiPanelProofIdRoute,
+  ApiPanelSignatureIdRoute: ApiPanelSignatureIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

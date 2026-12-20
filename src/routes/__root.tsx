@@ -4,6 +4,7 @@ import { MotionConfig } from 'motion/react'
 import { SiteFooter } from '#/components/SiteFooter'
 import { SiteHeader } from '#/components/SiteHeader'
 import { buttonClass } from '#/components/Button'
+import { ConnectionStatus } from '#/components/ConnectionStatus'
 import { localBusinessJsonLd, seo } from '#/lib/seo'
 import { site } from '#/lib/site'
 import { defaultWhatsappMessage, whatsappLink } from '#/lib/whatsapp'
@@ -21,7 +22,9 @@ export const Route = createRootRoute({
       ],
       links: [
         { rel: 'stylesheet', href: appCss },
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/manifest.webmanifest' },
       ],
       scripts: [
@@ -58,6 +61,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               <SiteFooter />
             </>
           )}
+          <ConnectionStatus />
         </MotionConfig>
         <Scripts />
       </body>

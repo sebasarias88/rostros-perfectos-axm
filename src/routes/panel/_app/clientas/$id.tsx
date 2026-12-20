@@ -11,6 +11,7 @@ import { fmt } from '#/lib/time'
 import { whatsappLink } from '#/lib/whatsapp'
 import { getClient } from '#/server/panel/clients'
 import { ClientDialog } from '#/components/panel/ClientDialog'
+import { ClientMedia } from '#/components/panel/ClientMedia'
 
 export const Route = createFileRoute('/panel/_app/clientas/$id')({
   loader: ({ params }) => getClient({ data: { id: params.id } }),
@@ -21,6 +22,7 @@ export const Route = createFileRoute('/panel/_app/clientas/$id')({
 
 function ClientPage() {
   const { client, history, totalSpent } = Route.useLoaderData()
+  const isOwner = totalSpent !== null
   const [editing, setEditing] = useState(false)
   const completed = history.filter((h) => h.status === 'completed').length
 
@@ -99,6 +101,7 @@ function ClientPage() {
           ))}
         </ul>
       )}
+      <ClientMedia clientId={client.id} clientName={client.fullName} visits={history} isOwner={isOwner} />
       <ClientDialog key={String(editing)} open={editing} onClose={() => setEditing(false)} initial={client} />
     </>
   )

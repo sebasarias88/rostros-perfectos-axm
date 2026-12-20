@@ -1,0 +1,1 @@
+ALTER TABLE `consents` ADD `allows_public_photos` integer DEFAULT false NOT NULL;

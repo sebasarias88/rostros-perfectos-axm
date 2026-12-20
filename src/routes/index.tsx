@@ -8,16 +8,18 @@ import { seo } from '#/lib/seo'
 import { site } from '#/lib/site'
 import { whatsappLink } from '#/lib/whatsapp'
 import { getPublicCourses, getPublicServices } from '#/server/catalog'
+import { getGallery } from '#/server/gallery'
 
 const featuredSlugs = ['pestanas-efecto-aura', 'cejas-en-henna', 'bronceado-brasilero', 'depilacion-laser']
 
 export const Route = createFileRoute('/')({
   loader: async () => {
-    const [services, courses] = await Promise.all([getPublicServices(), getPublicCourses()])
+    const [services, courses, gallery] = await Promise.all([getPublicServices(), getPublicCourses(), getGallery()])
     const featured = featuredSlugs
       .map((slug) => services.find((s) => s.slug === slug))
       .filter((s) => s !== undefined)
-    return { featured: featured.length ? featured : services.slice(0, 4), courses }
+    const highlight = gallery.find((g) => g.before && g.after) ?? null
+    return { featured: featured.length ? featured : services.slice(0, 4), courses, highlight }
   },
   head: () => seo({ title: `${site.name} · Centro estético en Armenia, Quindío` }),
   component: Home,
@@ -37,7 +39,7 @@ const steps = [
 ]
 
 function Home() {
-  const { featured, courses } = Route.useLoaderData()
+  const { featured, courses, highlight } = Route.useLoaderData()
   return (
     <>
       {/* Hero */}
@@ -159,9 +161,16 @@ function Home() {
             <p className="mt-5 text-[17px] leading-relaxed text-wine-soft">
               Desliza para comparar. Todas las fotos se toman en el estudio, con la misma luz.
             </p>
+            <Link to="/resultados" className={buttonClass('outline', 'mt-8')}>
+              Ver todos los resultados
+            </Link>
           </Reveal>
           <Reveal delay={0.1}>
-            <BeforeAfter label="Resultado de pestañas" />
+            <BeforeAfter
+              label={highlight ? highlight.serviceName : 'Resultado de pestañas'}
+              before={highlight?.before}
+              after={highlight?.after}
+            />
           </Reveal>
         </div>
       </section>

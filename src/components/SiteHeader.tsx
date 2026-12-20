@@ -7,7 +7,7 @@ import { buttonClass } from './Button'
 
 const nav = [
   { to: '/servicios', label: 'Servicios' },
-  { to: '/', hash: 'resultados', label: 'Resultados' },
+  { to: '/resultados', label: 'Resultados' },
   { to: '/', hash: 'tu-visita', label: 'Tu visita' },
   { to: '/', hash: 'academia', label: 'Academia' },
 ] as const
