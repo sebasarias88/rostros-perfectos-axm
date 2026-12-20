@@ -297,6 +297,8 @@ export const consents = sqliteTable('consents', {
     .references(() => consentTemplates.id),
   bodySnapshot: text('body_snapshot').notNull(),
   signatureKey: text('signature_key').notNull(),
+  /** She authorized showing her result photos on the website (never her name). */
+  allowsPublicPhotos: bool('allows_public_photos').notNull().default(false),
   signedAt: createdAt(),
 })
 
